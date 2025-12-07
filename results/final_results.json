@@ -1,0 +1,167 @@
+{
+  "experiment_config": {
+    "DATA_DIR": "/content/drive/MyDrive/Fall25/EE502/FinalProjects/Ch24/data",
+    "PROJECT_DIR": "/content/drive/MyDrive/Fall25/EE502/FinalProjects/Ch24/accent_classification",
+    "CACHE_DIR": "/content/drive/MyDrive/Fall25/EE502/FinalProjects/Ch24/accent_classification/cache",
+    "RESULTS_DIR": "/content/drive/MyDrive/Fall25/EE502/FinalProjects/Ch24/accent_classification/results",
+    "TARGET_ACCENTS": [
+      "mandarin",
+      "russian",
+      "spanish"
+    ],
+    "SAMPLE_RATE": 16000,
+    "MAX_DURATION": 10.0,
+    "N_MFCC": 40,
+    "N_CHROMA": 12,
+    "N_SPECTRAL_CONTRAST": 7,
+    "N_TONNETZ": 6,
+    "FRAME_LENGTH": 400,
+    "HOP_LENGTH": 200,
+    "FEATURE_SELECTION_K_VALUES": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "AUGMENT_NOISE_LEVEL": 0.001,
+    "AUGMENT_COPIES_PER_SAMPLE": 2,
+    "LR_C_VALUES": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "BAGGING_N_ESTIMATORS": 50,
+    "N_FOLDS": 5,
+    "TEST_SIZE": 0.15,
+    "VAL_SIZE": 0.15,
+    "RANDOM_STATE": 42
+  },
+  "data_splits": {
+    "train_size": 336,
+    "val_size": 73,
+    "test_size": 73,
+    "train_distribution": {
+      "spanish": 169,
+      "mandarin": 109,
+      "russian": 58
+    },
+    "val_distribution": {
+      "spanish": 37,
+      "mandarin": 24,
+      "russian": 12
+    },
+    "test_distribution": {
+      "spanish": 37,
+      "mandarin": 24,
+      "russian": 12
+    }
+  },
+  "feature_selection": {
+    "best_k": 13,
+    "best_val_f1": 0.4522946859903381,
+    "all_k_results": [
+      {
+        "k": 10,
+        "val_f1": 0.36688453159041395,
+        "test_f1": 0.5111111111111111
+      },
+      {
+        "k": 11,
+        "val_f1": 0.37904810732290867,
+        "test_f1": 0.5384542946200713
+      },
+      {
+        "k": 12,
+        "val_f1": 0.3961352657004831,
+        "test_f1": 0.5472162791803357
+      },
+      {
+        "k": 13,
+        "val_f1": 0.4522946859903381,
+        "test_f1": 0.5317622638053664
+      },
+      {
+        "k": 14,
+        "val_f1": 0.4080136402387042,
+        "test_f1": 0.5659636306507992
+      }
+    ]
+  },
+  "best_model": {
+    "name": "Logistic Regression (L2)",
+    "params": {
+      "C": 10.0
+    },
+    "train_f1": 0.4855435220941449,
+    "val_f1": 0.4429312996667521,
+    "test_f1": 0.5659636306507992,
+    "test_accuracy": 0.6301369863013698
+  },
+  "all_models": [
+    {
+      "name": "Logistic Regression (L2)",
+      "model": "<Model: LogisticRegression>",
+      "train_f1": 0.4855435220941449,
+      "val_f1": 0.4429312996667521,
+      "test_f1": 0.5659636306507992,
+      "test_accuracy": 0.6301369863013698,
+      "best_params": {
+        "C": 10.0
+      }
+    },
+    {
+      "name": "Bagging Ensemble",
+      "model": "<Model: BaggingClassifier>",
+      "train_f1": 0.48424783763177953,
+      "val_f1": 0.44173441734417346,
+      "test_f1": 0.5317622638053664,
+      "test_accuracy": 0.6164383561643836,
+      "best_params": {
+        "n_estimators": 50
+      }
+    }
+  ],
+  "evaluation": {
+    "accuracy": 0.6301369863013698,
+    "macro_f1": 0.5659636306507992,
+    "weighted_f1": 0.6154553862393894,
+    "per_accent_f1": {
+      "mandarin": 0.6666666666666666,
+      "russian": 0.5,
+      "spanish": 0.8955223880597015
+    },
+    "confusion_matrix": [
+      [
+        12,
+        2,
+        10
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        7,
+        0,
+        30
+      ]
+    ]
+  },
+  "benchmark_comparison": {
+    "Calc_f1": 0.5659636306507992,
+    "benchmark_f1": 0.5317622638053664,
+    "improvement": 0.034201366845432846,
+    "beats_benchmark": true,
+    "mcnemar_test": {
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant": "False",
+      "n_model1_wrong_model2_correct": 0,
+      "n_model1_correct_model2_wrong": 1
+    }
+  }
+}
